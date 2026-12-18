@@ -111,6 +111,16 @@ impl Workspace {
         }
     }
 
+    /// Make `id` the focused pane, switching to its window. Returns `false` when unknown.
+    pub fn focus_pane(&mut self, id: PaneId) -> bool {
+        let Some(wi) = self.windows.iter().position(|w| w.tree.contains(id)) else {
+            return false;
+        };
+        self.windows[wi].active = id;
+        self.current = wi;
+        true
+    }
+
     pub fn next_window(&mut self) {
         if !self.windows.is_empty() {
             self.current = (self.current + 1) % self.windows.len();
@@ -204,6 +214,17 @@ mod tests {
         assert_eq!(ws.active_pane(), Some(a));
         ws.focus_next_pane();
         assert_eq!(ws.active_pane(), Some(b));
+    }
+
+    #[test]
+    fn focus_pane_switches_to_owning_window() {
+        let mut ws = Workspace::new();
+        let first = ws.add_window("a");
+        ws.add_window("b");
+        assert!(ws.focus_pane(first));
+        assert_eq!(ws.current, 0);
+        assert_eq!(ws.active_pane(), Some(first));
+        assert!(!ws.focus_pane(999));
     }
 
     #[test]

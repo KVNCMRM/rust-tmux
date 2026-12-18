@@ -1,9 +1,27 @@
 //! Pure pane-tree geometry: splitting, removing and computing screen rectangles.
 //! No I/O here, so it is fully unit-tested.
 
-use ratatui::layout::Rect;
-
 pub type PaneId = u32;
+
+/// A rectangle in cells (terminal) or grid units (GUI).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Rect {
+    pub x: u16,
+    pub y: u16,
+    pub width: u16,
+    pub height: u16,
+}
+
+impl Rect {
+    pub const fn new(x: u16, y: u16, width: u16, height: u16) -> Self {
+        Self {
+            x,
+            y,
+            width,
+            height,
+        }
+    }
+}
 
 /// `LeftRight` puts the new pane beside the old one (tmux `%`).
 /// `TopBottom` stacks the new pane below the old one (tmux `"`).

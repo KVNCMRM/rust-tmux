@@ -7,27 +7,28 @@ use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, Borders, Paragraph};
 
 use crate::app::App;
-use crate::layout::{PaneId, content_rect};
+use rust_tmux_core::layout::Rect as CoreRect;
+use rust_tmux_core::layout::{PaneId, content_rect};
 
 pub fn draw(frame: &mut Frame, app: &App) {
     let [main, status] =
         Layout::vertical([Constraint::Min(1), Constraint::Length(1)]).areas(frame.area());
 
     if let Some(win) = app.workspace.current_window() {
-        for (id, rect) in win.tree.rects(main) {
+        for (id, rect) in win.tree.rects(core_rect(main)) {
             draw_pane(frame, app, id, rect, id == win.active);
         }
     }
     draw_status(frame, app, status);
 }
 
-fn draw_pane(frame: &mut Frame, app: &App, id: PaneId, rect: Rect, focused: bool) {
+fn draw_pane(frame: &mut Frame, app: &App, id: PaneId, rect: CoreRect, focused: bool) {
     let border_color = if focused { Color::Green } else { Color::DarkGray };
     let block = Block::default()
         .borders(Borders::ALL)
         .border_style(Style::new().fg(border_color))
         .title(format!(" pane {id} "));
-    frame.render_widget(block, rect);
+    frame.render_widget(block, to_tui(rect));
 
     let inner = content_rect(rect);
     if inner.width == 0 || inner.height == 0 {
@@ -122,4 +123,12 @@ fn draw_status(frame: &mut Frame, app: &App, area: Rect) {
         Paragraph::new(Line::from(spans)).style(Style::new().bg(Color::Black)),
         area,
     );
+}
+
+fn core_rect(r: Rect) -> CoreRect {
+    CoreRect::new(r.x, r.y, r.width, r.height)
+}
+
+fn to_tui(r: CoreRect) -> Rect {
+    Rect::new(r.x, r.y, r.width, r.height)
 }
