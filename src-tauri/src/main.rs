@@ -171,11 +171,11 @@ fn split(app: AppHandle, state: State<GuiState>, axis: String) -> CmdResult {
         other => return Err(format!("unknown split axis: {other}")),
     };
     let mut session = lock(&state);
-    if let Some(new) = session.workspace.split_active(axis) {
-        if let Err(e) = spawn_pane(&app, &mut session, new) {
-            session.workspace.close_pane(new);
-            return Err(fail(e));
-        }
+    if let Some(new) = session.workspace.split_active(axis)
+        && let Err(e) = spawn_pane(&app, &mut session, new)
+    {
+        session.workspace.close_pane(new);
+        return Err(fail(e));
     }
     Ok(snapshot(&session))
 }
