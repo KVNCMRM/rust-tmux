@@ -267,6 +267,7 @@ fn quit_app(app: AppHandle) {
 
 fn main() {
     let result = tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
         .manage(GuiState(Mutex::new(Session::default())))
         .invoke_handler(tauri::generate_handler![
             init,

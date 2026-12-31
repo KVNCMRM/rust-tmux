@@ -6,7 +6,9 @@ import { FitAddon } from "@xterm/addon-fit";
 import "@xterm/xterm/css/xterm.css";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { createKeymap, feedKey } from "./keymap.js";
+import { addLink, loadLinks, removeLink, saveLinks } from "./links.js";
 import "./style.css";
 
 const keymap = createKeymap();
@@ -179,6 +181,74 @@ function fitAll() {
   }
 }
 
+// Link list panel: add and remove links, open them in the default browser.
+const linksToggle = document.getElementById("links-toggle");
+const linksEl = document.getElementById("links");
+const linkForm = document.getElementById("link-form");
+const linkInput = document.getElementById("link-input");
+const linkError = document.getElementById("link-error");
+const linkList = document.getElementById("link-list");
+
+const LINK_ERRORS = {
+  empty: "Enter a link.",
+  scheme: "Only http and https links are allowed.",
+  invalid: "That is not a valid link.",
+  duplicate: "That link is already in the list.",
+};
+
+let links = loadLinks(localStorage);
+
+function renderLinks() {
+  linkList.replaceChildren(
+    ...links.map((url, index) => {
+      const li = document.createElement("li");
+
+      const open = document.createElement("a");
+      open.href = url;
+      open.textContent = url;
+      open.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        openUrl(url).catch(reportError);
+      });
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", `Remove ${url}`);
+      remove.addEventListener("click", () => {
+        links = removeLink(links, index);
+        saveLinks(localStorage, links);
+        renderLinks();
+      });
+
+      li.append(open, remove);
+      return li;
+    }),
+  );
+}
+
+function setupLinks() {
+  renderLinks();
+
+  linksToggle.addEventListener("click", () => {
+    const show = linksEl.hidden;
+    linksEl.hidden = !show;
+    linksToggle.setAttribute("aria-expanded", String(show));
+    if (show) linkInput.focus();
+  });
+
+  linkForm.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const result = addLink(links, linkInput.value);
+    linkError.textContent = result.error ? (LINK_ERRORS[result.error] ?? "Could not add that link.") : "";
+    if (result.error) return;
+    links = result.list;
+    saveLinks(localStorage, links);
+    linkInput.value = "";
+    renderLinks();
+  });
+}
+
 async function start() {
   window.addEventListener("resize", scheduleFit);
   new ResizeObserver(scheduleFit).observe(layoutEl);
@@ -197,6 +267,7 @@ async function start() {
     }
   });
 
+  setupLinks();
   render(await invoke("init"));
 }
 
