@@ -1,0 +1,10 @@
+[package]
+name = "rust-tmux-core"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Shared pane, window and PTY model for rust-tmux frontends"
+
+[dependencies]
+anyhow = "1.0.105"
+portable-pty = "0.9.0"

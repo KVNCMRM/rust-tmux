@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rust-tmux</title>
+  </head>
+  <body>
+    <div id="app">
+      <header id="bar">
+        <nav id="tabs" aria-label="Windows"></nav>
+        <button id="links-toggle" type="button" aria-expanded="false" aria-controls="links">Links</button>
+      </header>
+      <div id="body">
+        <main id="layout"></main>
+        <aside id="links" aria-label="Links" hidden>
+          <form id="link-form">
+            <label for="link-input">Add a link</label>
+            <div class="link-row">
+              <input id="link-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com" />
+              <button type="submit">Add</button>
+            </div>
+          </form>
+          <p id="link-error" role="alert"></p>
+          <ul id="link-list"></ul>
+        </aside>
+      </div>
+      <footer id="status"></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

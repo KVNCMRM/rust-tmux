@@ -6,12 +6,12 @@ use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
 
 use anyhow::Result;
 use crossterm::event::KeyEvent;
-use ratatui::layout::Rect;
+use rust_tmux_core::layout::Rect;
 
 use crate::keys::{Command, Input, Keymap, encode_key};
-use crate::layout::{PaneId, SplitAxis, content_rect, has_room_for_split};
+use rust_tmux_core::layout::{PaneId, SplitAxis, content_rect, has_room_for_split};
 use crate::pane::{Pane, PaneEvent};
-use crate::workspace::Workspace;
+use rust_tmux_core::workspace::Workspace;
 
 const STATUS_ROWS: u16 = 1;
 const DEFAULT_ROWS: u16 = 24;

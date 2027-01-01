@@ -5,3 +5,5 @@ dist/
 build/
 .autonomous-company/
 target/
+node_modules/
+src-tauri/gen/

@@ -3,17 +3,15 @@
 
 mod app;
 mod keys;
-mod layout;
 mod pane;
 mod ui;
-mod workspace;
 
 use std::time::Duration;
 
 use anyhow::Result;
 use crossterm::event::{self, Event, KeyEventKind};
 use ratatui::DefaultTerminal;
-use ratatui::layout::Rect;
+use rust_tmux_core::Rect;
 
 fn main() -> Result<()> {
     let mut terminal = ratatui::init();
