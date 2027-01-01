@@ -1,0 +1,33 @@
+rust-tmux - License Agreement
+
+Copyright © PyPhi. All rights reserved except as granted below.
+
+1. License
+
+rust-tmux is free software released under the Apache License, Version 2.0.
+The full license text is in the LICENSE file of the source repository and at
+http://www.apache.org/licenses/LICENSE-2.0. By installing or using rust-tmux
+you agree to the terms of that license. Nothing in this agreement restricts
+any right the Apache License, Version 2.0 grants you, and where this text and
+the Apache License differ, the Apache License controls.
+
+2. Trademarks and logo
+
+The name "PyPhi", the "pyphi.ai" name and the PyPhi logo are trademarks of
+PyPhi. The Apache License does not grant permission to use them, except to
+describe the origin of the software. You may not use them to suggest that a
+modified version is endorsed by or comes from PyPhi.
+
+3. Warranty disclaimer
+
+The software is provided "AS IS", without warranties or conditions of any kind,
+either express or implied, including but not limited to merchantability,
+fitness for a particular purpose and non-infringement. See sections 7 and 8 of
+the Apache License, Version 2.0 for the full disclaimer and limitation of
+liability.
+
+4. Third-party components
+
+rust-tmux includes third-party open-source components, each under its own
+license. Those licenses apply to those components and are listed in the source
+repository.
